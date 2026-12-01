@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Back office · Starlight Bookshop</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/static/shared/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/shared/fonts.css">
+  <link rel="stylesheet" href="/static/office/office.css">
+</head>
+<body>
+  <section id="gate" hidden>
+    <form id="login">
+      <h1>Back office</h1>
+      <p>Sign in with the owner account.</p>
+      <label>Email <input name="email" type="email" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <p class="error" role="alert"></p>
+      <button type="submit" class="primary">Sign in</button>
+      <a href="/">Back to the bookshop</a>
+    </form>
+  </section>
+  <div id="app" hidden>
+    <nav class="side" aria-label="Back office">
+      <strong>Starlight<span>Back office</span></strong>
+      <a href="#overview">Overview</a>
+      <a href="#orders">Orders</a>
+      <a href="#stock">Books and stock</a>
+      <a href="#feedback">Feedback</a>
+      <a href="#kids">Kids' room</a>
+      <a href="#records">Records</a>
+      <a href="#assistant">Assistant</a>
+      <button type="button" id="logout">Sign out</button>
+    </nav>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <script type="module" src="/static/office/office.js"></script>
+</body>
+</html>

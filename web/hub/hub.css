@@ -1,0 +1,16 @@
+body { margin: 0; min-height: 100dvh; display: grid; place-items: center; color: #fff; font-family: Nunito, sans-serif; text-align: center;
+  background: radial-gradient(1.5px 1.5px at 12% 18%, #fff 60%, transparent), radial-gradient(2px 2px at 82% 12%, #ffe9b0 60%, transparent), radial-gradient(1.5px 1.5px at 63% 28%, #fff 60%, transparent), radial-gradient(1px 1px at 33% 9%, #fff 60%, transparent), radial-gradient(1.5px 1.5px at 92% 62%, #fff 60%, transparent), radial-gradient(1px 1px at 6% 76%, #fff 60%, transparent), radial-gradient(130% 100% at 50% 0, #443388, #171d5c 45%, #090d2c) fixed; }
+main { padding: 30px 18px; width: min(1000px, 100%); box-sizing: border-box; }
+h1 { font: 600 clamp(2.2rem, 7vw, 4rem) Fredoka, sans-serif; margin: 0; color: #ffe3a3; }
+main > p { font-size: 1.2rem; margin: 4px 0 30px; }
+.doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+.door { display: flex; flex-direction: column; align-items: center; background: var(--parchment); color: var(--ink); text-decoration: none; border-radius: 160px 160px 22px 22px; padding: 18px 18px 22px; border: 5px solid var(--brass); transition: translate .2s, box-shadow .2s; }
+.door:hover, .door:focus-visible { translate: 0 -8px; box-shadow: 0 22px 44px rgba(0, 0, 0, .45); }
+.arch { width: 100%; aspect-ratio: 5 / 4; border-radius: 140px 140px 12px 12px; display: block; }
+.play .arch { background: radial-gradient(circle at 50% 26%, #ffe08a 0 8%, rgba(255, 210, 110, .35) 9% 19%, transparent 20%), repeating-linear-gradient(90deg, #c9482f 0 9px, #f2b441 9px 17px, #2c8c86 17px 28px, #7b4bb7 28px 35px) bottom / 100% 34% no-repeat, linear-gradient(#1b2368 62%, #6a4024 62% 66%, #11656b 66%); }
+.shop .arch { background: repeating-linear-gradient(90deg, #e8664f 0 28px, #fbf3e1 28px 56px) top / 100% 30% no-repeat, repeating-linear-gradient(90deg, #2f4a9c 0 22px, transparent 22px 28px, #2f7d4f 28px 50px, transparent 50px 58px) center 70% / 100% 34% no-repeat, linear-gradient(#ffe3a3 84%, #7a4b28 84%); }
+.office .arch { background: linear-gradient(#f2b441, #f2b441) 22% 78% / 11% 26% no-repeat, linear-gradient(#e8664f, #e8664f) 40% 78% / 11% 44% no-repeat, linear-gradient(#7fd6c9, #7fd6c9) 58% 78% / 11% 35% no-repeat, linear-gradient(#ffe3a3, #ffe3a3) 78% 78% / 11% 60% no-repeat, linear-gradient(#252d72 79%, #6a4024 79%); }
+h2 { font: 600 1.6rem Fredoka, sans-serif; margin: 14px 0 4px; }
+.door p { margin: 0; line-height: 1.45; }
+@media (max-width: 720px) { .doors { grid-template-columns: 1fr; max-width: 340px; margin: 0 auto; } .arch { aspect-ratio: 5 / 3; } }
+@media (prefers-reduced-motion: reduce) { .door { transition: none; } }

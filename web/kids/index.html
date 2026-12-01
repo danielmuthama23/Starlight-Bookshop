@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kids' bookshop · Starlight Bookshop</title>
+  <link rel="icon" href="/static/shared/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/shared/fonts.css">
+  <link rel="stylesheet" href="/static/shared/owl.css">
+  <link rel="stylesheet" href="/static/kids/kids.css">
+</head>
+<body>
+  <canvas id="room" aria-label="3D bookshop. Use the Find a book button to browse with the keyboard."></canvas>
+  <div id="tip" hidden></div>
+
+  <header class="top">
+    <a class="brand" href="/">Starlight Bookshop</a>
+    <nav class="tools" aria-label="Bookshop tools">
+      <button type="button" id="btn-find">Find a book</button>
+      <button type="button" id="btn-stars" aria-pressed="false">Look up</button>
+      <button type="button" id="btn-owl">Ask Ollie</button>
+      <button type="button" id="btn-basket" class="gold">Wish basket <b id="basket-count">0</b></button>
+      <button type="button" id="btn-sound" aria-pressed="true">Sound on</button>
+      <button type="button" id="btn-help">Help</button>
+    </nav>
+    <nav id="shelves" aria-label="Walk to a shelf"></nav>
+  </header>
+
+  <div class="corner">
+    <div id="joystick" aria-hidden="true"><span id="knob"></span></div>
+    <div class="table-box">
+      <span>Books out: <b id="table-count">0</b></span>
+      <button type="button" id="tidy">Tidy up</button>
+      <button type="button" id="btn-door">Go to the door</button>
+    </div>
+  </div>
+
+  <div id="tour-bar" class="tour" hidden>
+    <button type="button" id="prev-shelf" aria-label="Previous shelf">‹</button>
+    <span><strong id="tour-name"></strong><small>Scroll to walk along the shelves</small></span>
+    <button type="button" id="next-shelf" aria-label="Next shelf">›</button>
+  </div>
+  <button type="button" id="stand" class="stand" hidden>Stand up</button>
+
+  <section id="carry-bar" class="carry" hidden aria-label="Book in your hand">
+    <p>You are holding <strong id="carry-title"></strong>. Tap a table or the floor to put it down.</p>
+    <button type="button" id="carry-look">Look inside</button>
+    <button type="button" id="carry-shelf">Put back on the shelf</button>
+  </section>
+
+  <aside id="book-panel" class="book-panel" hidden aria-label="Open book">
+    <header>
+      <span id="book-genre" class="genre"></span>
+      <button type="button" id="book-close" class="link">Close book</button>
+    </header>
+    <h2 id="book-title"></h2>
+    <p id="book-author"></p>
+    <div id="book-text" aria-live="polite" tabindex="0"></div>
+    <div class="pager">
+      <button type="button" id="page-back">Back</button>
+      <span id="page-number"></span>
+      <button type="button" id="page-next">Next page</button>
+    </div>
+    <div class="actions">
+      <button type="button" id="want" class="gold wide">I want this</button>
+      <button type="button" id="aloud">Read to me</button>
+      <button type="button" id="carry">Carry it</button>
+      <button type="button" id="to-table">Put on my table</button>
+      <button type="button" id="put-back">Put it back</button>
+    </div>
+    <div id="faces" role="group" aria-label="How do you like the sound of it?">
+      <button type="button" data-rating="5" aria-pressed="false">😍 Love it</button>
+      <button type="button" data-rating="3" aria-pressed="false">🙂 It's OK</button>
+      <button type="button" data-rating="1" aria-pressed="false">😐 Not for me</button>
+    </div>
+  </aside>
+
+  <aside id="find-panel" class="drawer" hidden aria-label="Find a book">
+    <header><h2>Every book in the shop</h2><button type="button" class="link" data-close="find-panel">Close</button></header>
+    <input id="find-input" type="search" placeholder="Type a title or a shelf" aria-label="Search books">
+    <div id="find-list" class="scroll"></div>
+  </aside>
+
+  <aside id="basket-panel" class="drawer" hidden aria-label="Wish basket">
+    <header><h2>Wish basket</h2><button type="button" class="link" data-close="basket-panel">Close</button></header>
+    <ul id="basket-list" class="scroll"></ul>
+    <a id="basket-go" class="button gold" href="/shop#basket">Show a grown-up and check out</a>
+  </aside>
+
+  <section id="sky-card" class="sky-card" hidden aria-live="polite">
+    <h2 id="sky-name"></h2>
+    <p id="sky-fact"></p>
+    <button type="button" id="sky-aloud">Read to me</button>
+    <button type="button" id="sky-close">Close</button>
+  </section>
+
+  <dialog id="welcome">
+    <h1>Welcome in!</h1>
+    <p>This bookshop is yours to explore.</p>
+    <ul>
+      <li><b>Look around</b> by dragging. <b>Walk</b> with the arrow keys, W A S D, the round pad, or by tapping the floor.</li>
+      <li><b>Scroll</b> to stroll past every shelf.</li>
+      <li><b>Tap a book</b> to take it down. It opens in your hands.</li>
+      <li><b>Carry it</b>, put it on a table, drag it about, or send it home.</li>
+      <li><b>Sit</b> on a chair or bean bag. Visit the <b>quiet garden</b> through the arch.</li>
+      <li><b>Try things:</b> the globe, the bell, the fish, the cat, the stars, and Ollie the owl.</li>
+    </ul>
+    <button type="button" id="enter" class="gold">Come in</button>
+  </dialog>
+
+  <div id="loading" role="status"><span></span>Lighting the chandelier…</div>
+  <div id="fallback" hidden>
+    <h1>The room could not open</h1>
+    <p id="fallback-text"></p>
+    <a class="button gold" href="/shop">Browse the shop</a>
+  </div>
+  <noscript><p>This bookshop needs JavaScript. <a href="/shop">Go to the shop</a>.</p></noscript>
+  <script type="module" src="/static/kids/js/main.js"></script>
+</body>
+</html>

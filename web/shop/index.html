@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop · Starlight Bookshop</title>
+  <link rel="icon" href="/static/shared/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/shared/fonts.css">
+  <link rel="stylesheet" href="/static/shared/owl.css">
+  <link rel="stylesheet" href="/static/shop/shop.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/">Starlight Bookshop</a>
+    <nav aria-label="Shop">
+      <a href="#books">Books</a>
+      <a href="/play">3D kids' room</a>
+      <a href="#orders">My orders</a>
+      <button type="button" id="account" class="plain">Sign in</button>
+      <a href="#basket" class="basket">Basket <b id="basket-count">0</b></a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-books">
+      <div class="window">
+        <div class="window-words">
+          <h1>Books for curious children</h1>
+          <p>Eight shelves, from pirate maps to planet-eating goats. Order here, pick up at the counter or have it delivered.</p>
+          <div class="window-actions">
+            <button type="button" id="ask-ollie" class="primary">Ask Ollie for ideas</button>
+            <a class="ghost" href="/play">Walk round the 3D room</a>
+          </div>
+        </div>
+        <div class="display" id="display" aria-label="In the window"></div>
+      </div>
+
+      <form class="filters" id="filters" role="search">
+        <input type="search" id="q" placeholder="Search by title, author or topic" aria-label="Search books">
+        <select id="age" aria-label="Age"><option value="">Any age</option></select>
+        <select id="sort" aria-label="Sort">
+          <option value="shelf">Arranged by shelf</option>
+          <option value="title">Title A to Z</option>
+          <option value="low">Price, lowest first</option>
+          <option value="high">Price, highest first</option>
+        </select>
+        <label class="check"><input type="checkbox" id="in-stock"> In stock only</label>
+      </form>
+      <div class="genres" id="genres" role="group" aria-label="Choose a shelf"></div>
+      <p id="result-count" class="count" aria-live="polite"></p>
+      <div id="books"><p class="empty">Opening the shelves…</p></div>
+    </section>
+
+    <section id="view-basket" class="page" hidden></section>
+    <section id="view-orders" class="page" hidden></section>
+  </main>
+
+  <footer>
+    <form id="shop-feedback">
+      <h2>Tell the shop what you think</h2>
+      <label>How was your visit?
+        <select name="rating" required>
+          <option value="5">Excellent</option><option value="4">Good</option><option value="3">All right</option><option value="2">Poor</option><option value="1">Very poor</option>
+        </select>
+      </label>
+      <label>Your message <textarea name="comment" rows="3" maxlength="1000" placeholder="What worked, what did not, what book should we stock?"></textarea></label>
+      <button type="submit" class="primary">Send feedback</button>
+    </form>
+    <p>Your account details are used only for your orders. Children should ask a grown-up before ordering.</p>
+  </footer>
+
+  <dialog id="book-dialog" aria-labelledby="dialog-title"></dialog>
+  <dialog id="auth-dialog" aria-label="Sign in"></dialog>
+  <script type="module" src="/static/shop/shop.js"></script>
+</body>
+</html>

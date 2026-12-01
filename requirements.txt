@@ -1,0 +1,12 @@
+fastapi==0.165.0
+starlette==1.7.0
+uvicorn==0.54.0
+SQLAlchemy==2.1.9
+pydantic==2.13.5
+argon2-cffi==25.1.0
+PyJWT==2.15.0
+httpx2==2.13.1
+anthropic==2.15.0
+mcp==2.3.0
+hiero-sdk-python==0.3.0
+tzdata>=2025.2

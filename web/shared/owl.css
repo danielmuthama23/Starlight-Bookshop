@@ -1,0 +1,15 @@
+.owl-panel { position: fixed; right: 16px; bottom: 16px; z-index: 40; width: min(380px, calc(100vw - 32px)); max-height: min(560px, calc(100dvh - 32px)); display: flex; flex-direction: column; gap: 10px; background: var(--parchment); color: var(--ink); border: 3px solid var(--brass); border-radius: 22px; padding: 14px; box-shadow: 0 18px 50px rgba(6, 9, 35, .45); font-family: Nunito, sans-serif; }
+.owl-panel header { display: flex; justify-content: space-between; align-items: center; }
+.owl-panel h2 { margin: 0; font: 600 1.35rem Fredoka, sans-serif; }
+.owl-close { background: none; border: 0; text-decoration: underline; }
+.owl-log { overflow-y: auto; flex: 1; min-height: 90px; display: flex; flex-direction: column; gap: 8px; }
+.owl-msg { margin: 0; padding: 9px 13px; border-radius: 16px; max-width: 90%; line-height: 1.45; white-space: pre-line; }
+.owl-msg.owl { background: #fff; align-self: flex-start; }
+.owl-msg.me { background: var(--night); color: #fff; align-self: flex-end; }
+.owl-picks, .owl-ideas { display: flex; flex-wrap: wrap; gap: 6px; }
+.owl-picks button, .owl-idea { border-radius: 99px; border: 2px solid var(--teal); background: #fff; padding: 5px 11px; font-weight: 700; font-size: .88rem; }
+.owl-picks button { background: var(--teal); color: #fff; }
+.owl-form { display: flex; gap: 8px; }
+.owl-form input { flex: 1; min-width: 0; border: 2px solid #cfc5ab; border-radius: 14px; padding: 10px 12px; background: #fff; }
+.owl-send { background: var(--brass); border: 0; border-radius: 14px; padding: 0 18px; font-weight: 800; }
+.owl-note { margin: 0; font-size: .75rem; color: var(--muted); }
