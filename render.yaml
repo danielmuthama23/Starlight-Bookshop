@@ -3,12 +3,13 @@ services:
     name: starlight-bookshop
     runtime: docker
     dockerfilePath: ./Dockerfile
+    plan: free
     healthCheckPath: /api/health
     envVars:
       - key: BOOKSHOP_ENV
         value: production
       - key: BOOKSHOP_DATA_DIR
-        value: /data
+        value: /tmp/starlight-data
       - key: FORWARDED_ALLOW_IPS
         value: "*"
       - key: BOOKSHOP_NAME
@@ -25,7 +26,3 @@ services:
         sync: false
       - key: ANTHROPIC_API_KEY
         sync: false
-    disk:
-      name: starlight-data
-      mountPath: /data
-      sizeGB: 1
