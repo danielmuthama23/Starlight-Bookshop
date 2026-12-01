@@ -110,7 +110,10 @@ def load_settings() -> Settings:
         shop_name=_env("BOOKSHOP_NAME", "Starlight Bookshop"),
         currency=_env("BOOKSHOP_CURRENCY", "KES"),
         timezone=_env("BOOKSHOP_TIMEZONE", "Africa/Nairobi"),
-        public_url=_env("BOOKSHOP_PUBLIC_URL", "http://localhost:8000").rstrip("/"),
+        public_url=_env(
+            "BOOKSHOP_PUBLIC_URL",
+            _env("RENDER_EXTERNAL_URL", "http://localhost:8000"),
+        ).rstrip("/"),
         allow_demo_payments=_flag("BOOKSHOP_ALLOW_DEMO_PAYMENTS", env != "production"),
         anthropic_api_key=_env("ANTHROPIC_API_KEY"),
         llm_model=_env("BOOKSHOP_LLM_MODEL", "claude-haiku-5-5"),

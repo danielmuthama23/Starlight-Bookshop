@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: starlight-bookshop
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: BOOKSHOP_ENV
+        value: production
+      - key: BOOKSHOP_DATA_DIR
+        value: /data
+      - key: FORWARDED_ALLOW_IPS
+        value: "*"
+      - key: BOOKSHOP_NAME
+        value: Starlight Bookshop
+      - key: BOOKSHOP_CURRENCY
+        value: KES
+      - key: BOOKSHOP_TIMEZONE
+        value: Africa/Nairobi
+      - key: BOOKSHOP_SECRET_KEY
+        generateValue: true
+      - key: BOOKSHOP_OWNER_EMAIL
+        sync: false
+      - key: BOOKSHOP_OWNER_PASSWORD
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+    disk:
+      name: starlight-data
+      mountPath: /data
+      sizeGB: 1
